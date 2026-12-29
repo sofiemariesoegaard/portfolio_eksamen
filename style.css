@@ -1,10 +1,512 @@
 * {
-  margin: 1;
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 main {
-  max-width: 1420px;
   margin-inline: auto;
+}
+
+body {
+  background-color: var(--background);
+  animation: fadeInOpacity both 2s;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+/*---------------------
+ANIMATIONER
+---------------------*/
+@keyframes fadeInOpacity {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translatex(-300px);
+  }
+  to {
+    transform: 100%;
+  }
+}
+@keyframes slideInFromRight {
+  from {
+    transform: translatex(300px);
+  }
+  to {
+    transform: 100%;
+  }
+}
+@keyframes zoomIn {
+  from {
+    transform: scale(0px);
+  }
+  to {
+    transform: scale(100%);
+  }
+}
+/*---------------------
+CSS VARIABLER
+---------------------*/
+html {
+  --primary-color: #d2004c;
+  --secundary-color: #feaacf;
+  --accent-color-one: #f9cca9;
+  --accent-color-two: #ff9b00;
+  --accent-color-three: #488dff;
+  --background: #ffeee0;
+}
+
+h1 {
+  font-family: "Against", sans-serif;
+}
+
+/*-----------------
+WEBFONTE
+-------------------*/
+@font-face {
+  font-family: Against;
+  src: url(./fonts/against_regular.woff);
+}
+@font-face {
+  font-family: Caviar Dreams;
+  src: url(./fonts/caviardreams_bold.woff);
+}
+/*-----------------
+DIVIDERS
+-------------------*/
+.divider_beige {
+  background-color: var(--accent-color-one);
+  height: 5vh;
+}
+.divider_orange {
+  background-color: var(--accent-color-two);
+  height: 5vh;
+}
+
+/*---------------------
+MENU CSS
+---------------------*/
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.logo img {
+  width: 90px;
+  height: auto;
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(85vw, 320px);
+  grid-template-rows: auto 1fr;
+  background-color: var(--background);
+  align-content: start;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  z-index: 200;
+}
+
+.mobile-menu:not([hidden]) {
+  display: grid;
+}
+
+.menu-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.menu-heading {
+  text-align: center;
+  padding-left: 2rem;
+  font-family: "Against", sans-serif;
+  color: var(--primary-color);
+}
+
+.menu-list,
+.submenu-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: "Caviar Dreams", sans-serif;
+  color: var(--accent-color-two);
+}
+
+.menu-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--accent-color-two);
+}
+
+.menu-group .menu-item {
+  border-bottom: none;
+}
+
+.submenu-list a,
+.menu-item a {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+.submenu-list {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0 0 0.75rem 1.65rem;
+  border-bottom: 1px solid var(--accent-color-two);
+  a {
+    color: var(--secundary-color);
+  }
+}
+.menu-open {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 5rem;
+  margin-block: -10rem;
+}
+.menu-close {
+  background: none;
+  border: none;
+  color: var(--accent-color-two);
+  font-size: 1.5rem;
+}
+.desktop-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .menu-open,
+  .mobile-menu {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: grid;
+    justify-self: end;
+  }
+
+  .desktop-nav-list {
+    font-family: "Caviar Dreams", sans-serif;
+    a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+    }
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .has-dropdown {
+    position: relative;
+  }
+
+  .dropdown-list {
+    font-family: "Caviar Dreams", sans-serif;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    list-style: none;
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--background);
+    a {
+      color: var(--secundary-color);
+      border-bottom: 1px solid var(--accent-color-two);
+    }
+    z-index: 100;
+  }
+
+  .has-dropdown:hover .dropdown-list,
+  .has-dropdown:focus-within .dropdown-list {
+    display: grid;
+    gap: 0.35rem;
+  }
+}
+
+/*---------------------
+FORSIDE CSS
+---------------------*/
+.frontpage-grid,
+.welcome-mobile,
+.theme-rows,
+.footer-mobile {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+/*------HERO------*/
+
+.hero-mobile {
+  display: grid;
+}
+
+.hero-mobile > * {
+  grid-area: 1 / 1;
+}
+
+.hero-mobile img {
+  width: 100%;
+  display: block;
+  filter: brightness(90%);
+}
+.hero-title {
+  align-self: center;
+  padding: 1rem;
+  margin: 0;
+  font-family: "Against", sans-serif;
+  color: white;
+  font-size: 2.5rem;
+  text-shadow: #1313138a 1px 1px 3px;
+  z-index: 1;
+  animation: zoomIn both 4s;
+  animation-timeline: auto;
+  @media (min-width: 768px) {
+    font-size: 6rem;
+    padding: 5rem;
+  }
+}
+/*------WELCOME SECTION------*/
+.welcome-mobile {
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.welcome-illustration {
+  background-color: var(--secundary-color);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem;
+}
+.welcome-illustration img {
+  width: 100%;
+  height: auto;
+}
+
+.welcome-text {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+  justify-items: start;
+  background-color: var(--primary-color);
+  height: 59vh;
+  color: #ffffff;
+  font-family: "Caviar Dreams", sans-serif;
+  font-size: 1.2rem;
+  h2 {
+    color: var(--secundary-color);
+    font-size: 3rem;
+  }
+  @media (min-width: 768px) {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    h2 {
+      font-size: 3.5rem;
+    }
+    p {
+      font-size: 1.5rem;
+    }
+  }
+}
+.btn-link {
+  background-color: var(--accent-color-two);
+  margin: auto;
+  width: 30vh;
+  text-align: center;
+  margin-block: 0.4rem;
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  @media (min-width: 768px) {
+    height: 10vh;
+  }
+}
+.btn-link:hover {
+  background-color: var(--accent-color-three);
+  color: var(--secundary-color);
+}
+/*------TEMAOPGAVER------*/
+
+.themes-mobile {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem;
+  color: var(--primary-color);
+  font-family: "Caviar Dreams", sans-serif;
+  h2 {
+    font-size: 3.5rem;
+  }
+
+  a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-family: 1.3rem;
+  }
+  @media (min-width: 768px) {
+    a {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.theme-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--accent-color-two);
+}
+.theme-btn {
+  border: 1px solid var(--accent-color-two);
+  padding: 0.5rem;
+}
+.theme-btn:hover {
+  background-color: var(--accent-color-two);
+  color: var(--background);
+}
+/*---------------------
+OPGAVEOVERSIGT CSS
+---------------------*/
+.title {
+  height: 20vh;
+  text-align: center;
+  display: grid;
+  place-content: center;
+  h1 {
+    color: var(--primary-color);
+    @media (min-width: 768px) {
+      font-size: 3rem;
+    }
+  }
+}
+.tema_02,
+.tema_04 {
+  background-color: var(--secundary-color);
+  height: 55vh;
+  display: grid;
+  place-items: center;
+  animation: slideInFromLeft 1.5s both cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timeline: auto;
+
+  button {
+    background-color: transparent;
+    border: 1.5px var(--primary-color) solid;
+    font-family: "Caviar Dreams", sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    transition: 0.5s;
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      margin: 10px;
+    }
+  }
+}
+.pink_btn:hover {
+  a {
+    color: var(--accent-color-two);
+  }
+  background-color: var(--accent-color-three);
+  scale: 1.2;
+  border: none;
+}
+.red_btn:hover {
+  a {
+    color: var(--accent-color-three);
+  }
+  background-color: var(--accent-color-two);
+  scale: 1.2;
+  border: none;
+}
+.tema_03,
+.tema_05 {
+  background-color: var(--primary-color);
+  height: 55vh;
+  display: grid;
+  place-items: center;
+  animation: slideInFromRight 1.5s both cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timeline: auto;
+  button {
+    background-color: transparent;
+    border: 1.5px var(--secundary-color) solid;
+    font-family: "Caviar Dreams", sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    transition: 0.5s;
+    a {
+      color: var(--secundary-color);
+      text-decoration: none;
+      margin: 10px;
+    }
+  }
+}
+.tema_02-tema_03 {
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tema_04-tema_05 {
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/*------FOOTER------s*/
+
+.footer-mobile {
+  justify-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  background-color: var(--accent-color-one);
+  height: 35vh;
+  font-family: "Caviar Dreams", sans-serif;
+  color: var(--primary-color);
+  font-size: 1rem;
+  a {
+    color: var(--primary-color);
+    font-size: 2rem;
+  }
+}
+.footer-pattern {
+  width: 100%;
+  height: 130px;
+  background-image: url("./imgs/pink_gingham_footer.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
 }
