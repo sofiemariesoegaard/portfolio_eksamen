@@ -9,8 +9,112 @@
 </head>
 
 <body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="./imgs/logo.png" alt="Sofie Marie portfolio logo">
+        </a>
 
+        <button class="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            ⋯
+        </button>
+
+        <nav class="desktop-nav" aria-label="Hovedmenu">
+            <ul class="desktop-nav-list">
+                <li><a href="index.html">Hjem</a></li>
+                <li class="has-dropdown">
+                    <a href="opgave_oversigt.html">Opgaver ▼</a>
+                    <ul class="dropdown-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li><a href="om_mig.html">Om mig</a></li>
+            </ul>
+        </nav>
+    </header>
+    <aside id="mobile-menu" class="mobile-menu" aria-label="Mobilmenu" hidden>
+        <div class="menu-top">
+            <span class="menu-heading">Menu</span>
+            <button class="menu-close" type="button" aria-label="Luk menu">✕</button>
+        </div>
+
+        <nav class="menu-nav">
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="index.html">Hjem</a>
+                </li>
+                <li class="menu-group">
+                    <div class="menu-item">
+                        <span class="menu-icon" aria-hidden="true">✦</span>
+                        <a href="opgave_oversigt.html">Opgaver</a>
+                    </div>
+                    <ul class="submenu-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="om_mig.html">Om mig</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="frontpage-grid">
+
+        <section class="hero-mobile">
+            <img src="./imgs/hero_image.webp" alt="Facade med lyserød dør">
+            <h1 class="hero-title">Sofie Marie <br> Søgaard</h1>
+        </section>
+        <section class="divider_beige"></section>
+        <section class="welcome-mobile">
+            <div class="welcome-illustration">
+                <img src="./imgs/pink_icons/pink_computer.png" alt="Illustration af computer">
+            </div>
+            <div class="welcome-text">
+                <h2>Velkommen til mit portfoliosite</h2>
+                <p>Tak, fordi du kigger forbi. Jeg har samlet mine opgaver her, så du kan gå på
+                    opdagelse i dem i dit eget tempo. Du kan starte med det, der fanger dit blik,
+                    eller slå et smut forbi "Om mig", hvis du er nysgerrig på, hvem der står bag.</p>
+                <a href="om_mig.html" class="btn-link">Om mig</a>
+            </div>
+        </section>
+        <section class="divider_beige"></section>
+        <section class="themes-mobile">
+            <h2>Temaopgaver</h2>
+            <div class="theme-rows">
+                <div class="theme-row">
+                    <a href="tema_02.html">Tema 02 | Mit første site</a>
+                    <a href="tema_02.html" class="theme-btn">Gå til site</a>
+                </div>
+                <div class="theme-row">
+                    <a href="tema_03.html">Tema 03 | Emnesite</a>
+                    <a href="tema_03.html" class="theme-btn">Gå til site</a>
+                </div>
+                <div class="theme-row">
+                    <a href="tema_04.html">Tema 04 | Eventsite</a>
+                    <a href="tema_04.html" class="theme-btn">Gå til site</a>
+                </div>
+                <div class="theme-row">
+                    <a href="tema_05.html">Tema 05 | Virksomhedssite</a>
+                    <a href="tema_05.html" class="theme-btn">Gå til site</a>
+                </div>
+            </div>
+        </section>
+        <section class="divider_beige"></section>
+    </main>
+    <footer class="footer-mobile">
+        <div class="footer-pattern"></div>
+        <a href="mailto:soso1002@stud.ek.dk" class="footer-mail">soso1002@stud.ek.dk</a>
+        <p class="footer-credit">Lavet af<br>Sofie Marie Søgaard</p>
+    </footer>
+    <script src="menu.js"></script>
 </body>
-<script src="menu.js"></script>
+
 
 </html>

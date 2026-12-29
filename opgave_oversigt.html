@@ -9,7 +9,105 @@
 </head>
 
 <body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="./imgs/logo.png" alt="Sofie Marie portfolio logo">
+        </a>
 
+        <button class="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            ⋯
+        </button>
+
+        <nav class="desktop-nav" aria-label="Hovedmenu">
+            <ul class="desktop-nav-list">
+                <li><a href="index.html">Hjem</a></li>
+                <li class="has-dropdown">
+                    <a href="opgave_oversigt.html">Opgaver ▼</a>
+                    <ul class="dropdown-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li><a href="om_mig.html">Om mig</a></li>
+            </ul>
+        </nav>
+    </header>
+    <aside id="mobile-menu" class="mobile-menu" aria-label="Mobilmenu" hidden>
+        <div class="menu-top">
+            <span class="menu-heading">Menu</span>
+            <button class="menu-close" type="button" aria-label="Luk menu">✕</button>
+        </div>
+
+        <nav class="menu-nav">
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="index.html">Hjem</a>
+                </li>
+                <li class="menu-group">
+                    <div class="menu-item">
+                        <span class="menu-icon" aria-hidden="true">✦</span>
+                        <a href="opgave_oversigt.html">Opgaver</a>
+                    </div>
+                    <ul class="submenu-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="om_mig.html">Om mig</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <section class="title">
+            <h1>Opgaver</h1>
+        </section>
+        <section class="divider_orange"></section>
+        <section class="tema_02-tema_03">
+            <section class="tema_02">
+                <div class="grid_tema_02">
+                    <img src="./imgs/mockups/tema_02_mockup.webp" alt="Mockup af laptop med tema 2 sitet">
+                </div>
+                <div>
+                    <button class="red_btn"><a href="tema_02.html">Tema 02</a></button>
+                </div>
+            </section>
+            <section class="tema_03">
+                <div class="grid_tema_03">
+                    <img src="./imgs/mockups/tema_03_mockup.webp" alt="Mockup af laptop med tema 3 sitet">
+                </div>
+                <button class="pink_btn"><a href="tema_03.html">Tema 03</a></button>
+            </section>
+        </section>
+        <section class="divider_orange"></section>
+        <section class="tema_04-tema_05">
+            <section class="tema_04">
+                <div class="grid_tema_04">
+                    <img src="./imgs/mockups/tema_04_mockup.webp" alt="Mockup af laptop med tema 4 sitet">
+                </div>
+                <button class="red_btn"><a href="tema_04.html">Tema 04</a></button>
+            </section>
+            <section class="tema_03">
+                <div class="grid_tema_03">
+                    <img src="./imgs/mockups/tema_05_mockup.webp" alt="Mockup af laptop med tema 5 sitet">
+                </div>
+                <button class="pink_btn"><a href="tema_05.html">Tema 05</a></button>
+            </section>
+        </section>
+        <section class="divider_orange"></section>
+    </main>
+    <footer class="footer-mobile">
+        <div class="footer-pattern"></div>
+        <a href="mailto:soso1002@stud.ek.dk" class="footer-mail">soso1002@stud.ek.dk</a>
+        <p class="footer-credit">Lavet af<br>Sofie Marie Søgaard</p>
+    </footer>
 </body>
 <script src="menu.js"></script>
 

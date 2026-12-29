@@ -1,8 +1,17 @@
-const burger = document.querySelector(".burger");
-const nav = document.querySelector("nav");
+const openMenuBtn = document.querySelector(".menu-open");
+const closeMenuBtn = document.querySelector(".menu-close");
+const mobileMenu = document.querySelector("#mobile-menu");
 
-burger.addEventListener("click", burgerClick);
-function burgerClick() {
-  burger.classList.toggle("active");
-  nav.classList.toggle("active");
+function toggleMobileMenu(shouldOpen) {
+  if (!mobileMenu || !openMenuBtn) return;
+  mobileMenu.hidden = !shouldOpen;
+  openMenuBtn.setAttribute("aria-expanded", String(shouldOpen));
+}
+
+if (openMenuBtn) {
+  openMenuBtn.addEventListener("click", () => toggleMobileMenu(true));
+}
+
+if (closeMenuBtn) {
+  closeMenuBtn.addEventListener("click", () => toggleMobileMenu(false));
 }
