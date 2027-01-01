@@ -17,9 +17,29 @@ img {
   height: auto;
   display: block;
 }
+
 /*---------------------
 ANIMATIONER
 ---------------------*/
+/*------SCROLL ANIMATION------*/
+:root {
+  scroll-timeline: --tl block;
+}
+
+.progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0.5rem;
+  background: var(--accent-color-three);
+
+  transform-origin: 0 50%;
+  animation: grow-progress auto linear;
+  animation-timeline: scroll();
+  z-index: 100;
+}
+/*------ANDRE ANIMATIONER------*/
 @keyframes fadeInOpacity {
   0% {
     opacity: 0;
@@ -47,10 +67,26 @@ ANIMATIONER
 }
 @keyframes zoomIn {
   from {
-    transform: scale(0px);
+    transform: scale(0%);
+    opacity: 0;
   }
   to {
     transform: scale(100%);
+    opacity: 100;
+  }
+}
+@keyframes popUp {
+  from {
+    scale: 0%;
+    opacity: 0;
+  }
+}
+@keyframes grow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 /*---------------------
@@ -123,6 +159,8 @@ MENU CSS
   gap: 1.5rem;
   padding: 1rem 1.25rem;
   z-index: 200;
+  animation: slideInFromLeft 1.5s both cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timeline: auto;
 }
 
 .mobile-menu:not([hidden]) {
@@ -213,6 +251,7 @@ MENU CSS
       color: white;
       text-decoration: none;
       font-size: 1.5rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
     }
     display: grid;
     grid-auto-flow: column;
@@ -229,19 +268,25 @@ MENU CSS
   }
 
   .dropdown-list {
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.2);
     font-family: "Caviar Dreams", sans-serif;
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    min-width: 240px;
+    min-width: 180px;
     list-style: none;
     margin: 0;
-    padding: 1rem;
+    padding: 1.5rem;
     background-color: var(--background);
     a {
       color: var(--secundary-color);
       border-bottom: 1px solid var(--accent-color-two);
+      text-shadow: none;
+      transition: 0.5s;
+    }
+    a:hover {
+      color: var(--primary-color);
     }
     z-index: 100;
   }
@@ -275,6 +320,8 @@ FORSIDE CSS
 
 .hero-mobile img {
   width: 100%;
+  height: 550;
+  object-fit: cover;
   display: block;
   filter: brightness(90%);
 }
@@ -287,11 +334,12 @@ FORSIDE CSS
   font-size: 2.5rem;
   text-shadow: #1313138a 1px 1px 3px;
   z-index: 1;
-  animation: zoomIn both 4s;
-  animation-timeline: auto;
+
   @media (min-width: 768px) {
     font-size: 6rem;
     padding: 5rem;
+    animation: slideInFromLeft 1.5s;
+    animation-timeline: auto;
   }
 }
 /*------WELCOME SECTION------*/
@@ -310,6 +358,14 @@ FORSIDE CSS
 .welcome-illustration img {
   width: 100%;
   height: auto;
+  animation: zoomIn both;
+  animation-timeline: scroll();
+  animation-range: 2% 30%;
+  @media (min-width: 768px) {
+    animation: zoomIn both;
+    animation-timeline: scroll();
+    animation-range: 10% 50%;
+  }
 }
 
 .welcome-text {
@@ -322,6 +378,12 @@ FORSIDE CSS
   color: #ffffff;
   font-family: "Caviar Dreams", sans-serif;
   font-size: 1.2rem;
+  h2,
+  p {
+    animation: zoomIn;
+    animation-timeline: scroll();
+    animation-range: 0% 70%;
+  }
   h2 {
     color: var(--secundary-color);
     font-size: 3rem;
@@ -336,6 +398,12 @@ FORSIDE CSS
     p {
       font-size: 1.5rem;
     }
+    h2,
+    p {
+      animation: zoomIn;
+      animation-timeline: scroll();
+      animation-range: 0% 50%;
+    }
   }
 }
 .btn-link {
@@ -349,13 +417,21 @@ FORSIDE CSS
   text-decoration: none;
   display: grid;
   place-items: center;
+  transition: 0.5s;
+  animation: zoomIn both;
+  animation-timeline: scroll();
+  animation-range: 0% 80%;
   @media (min-width: 768px) {
     height: 10vh;
+    animation: zoomIn both;
+    animation-timeline: scroll();
+    animation-range: 25% 50%;
   }
 }
 .btn-link:hover {
   background-color: var(--accent-color-three);
   color: var(--secundary-color);
+  scale: 1.2;
 }
 /*------TEMAOPGAVER------*/
 
@@ -374,10 +450,18 @@ FORSIDE CSS
     color: var(--primary-color);
     font-family: 1.3rem;
   }
+  animation: slideInFromLeft both;
+  animation-timeline: scroll();
+  animation-range: 55% 85%;
   @media (min-width: 768px) {
     a {
       font-size: 1.5rem;
     }
+  }
+  @media (min-width: 768px) {
+    animation: slideInFromLeft both;
+    animation-timeline: scroll();
+    animation-range: 40% 90%;
   }
 }
 
@@ -392,10 +476,12 @@ FORSIDE CSS
 .theme-btn {
   border: 1px solid var(--accent-color-two);
   padding: 0.5rem;
+  transition: 0.5s;
 }
 .theme-btn:hover {
   background-color: var(--accent-color-two);
   color: var(--background);
+  scale: 1.2;
 }
 /*---------------------
 OPGAVEOVERSIGT CSS
@@ -486,7 +572,358 @@ OPGAVEOVERSIGT CSS
   }
 }
 
-/*------FOOTER------s*/
+/*---------------------
+OM MIG CSS
+---------------------*/
+.hero_about_me {
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 65vh;
+  }
+}
+.title_about_me {
+  background-color: var(--primary-color);
+  height: 30vh;
+  display: grid;
+  place-items: center;
+
+  h1 {
+    color: white;
+    font-size: 4.5rem;
+    margin-bottom: -7rem;
+  }
+  p {
+    color: white;
+    font-family: "Caviar Dreams", sans-serif;
+    font-size: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    height: 100%;
+    p {
+      margin-top: 7rem;
+      font-size: 2rem;
+    }
+    place-content: center;
+  }
+}
+.image {
+  background-color: var(--secundary-color);
+  display: grid;
+  place-items: center;
+  height: 58vh;
+  img {
+    max-width: 77%;
+    z-index: 0;
+  }
+  @media (min-width: 768px) {
+    height: 100%;
+  }
+}
+/*------INTRO OM MIG------*/
+.intro_about_me {
+  background-color: var(--background);
+  height: 65vh;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    height: 50vh;
+  }
+}
+.grid_about_me {
+  p {
+    font-size: 1.2rem;
+    font-family: "Caviar Dreams", sans-serif;
+    color: var(--primary-color);
+    max-width: 65ch;
+    justify-self: center; /* Centrerer blokken i grid-cellen */
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: center;
+    text-align: center;
+    line-height: 3rem;
+    p {
+      font-size: 2rem;
+    }
+  }
+}
+/*------ARBEJDSPROCES------*/
+.work_process {
+  background-color: var(--accent-color-one);
+  color: var(--primary-color);
+
+  h2 {
+    font-family: "Caviar Dreams", sans-serif;
+    font-size: 2.5rem;
+    margin-left: 1rem;
+    padding-top: 1rem;
+  }
+  p {
+    font-family: "Caviar Dreams", sans-serif;
+    padding-bottom: 1rem;
+    font-size: 1.2rem;
+    margin-left: 1rem;
+  }
+  li {
+    font-family: "Caviar Dreams", sans-serif;
+    padding-bottom: 1rem;
+  }
+}
+@media (min-width: 768px) {
+  .process_list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+.process_section {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.25rem;
+  background-color: var(--accent-color-one);
+  color: var(--primary-color);
+}
+
+.process_list {
+  display: grid;
+  gap: 2.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.process_step {
+  display: grid;
+  gap: 1rem;
+}
+#step_1 {
+  animation: popUp both;
+  animation-timeline: scroll();
+  animation-range: 10% 30%;
+}
+#step_2 {
+  animation: popUp both;
+  animation-timeline: scroll();
+  animation-range: 25% 45%;
+}
+#step_3 {
+  animation: popUp both;
+  animation-timeline: scroll();
+  animation-range: 40% 60%;
+}
+#step_4 {
+  animation: popUp both;
+  animation-timeline: scroll();
+  animation-range: 50% 70%;
+}
+#step_5 {
+  animation: popUp both;
+  animation-timeline: scroll();
+  animation-range: 60% 80%;
+}
+@media (min-width: 768px) {
+  #step_1 {
+    animation: popUp both;
+    animation-timeline: scroll();
+    animation-range: 25% 45%;
+  }
+  #step_2 {
+    animation: popUp both;
+    animation-timeline: scroll();
+    animation-range: 20% 50%;
+  }
+  #step_3 {
+    animation: popUp both;
+    animation-timeline: scroll();
+    animation-range: 25% 55%;
+  }
+  #step_4 {
+    animation: popUp both;
+    animation-timeline: scroll();
+    animation-range: 30% 60%;
+  }
+  #step_5 {
+    animation: popUp both;
+    animation-timeline: scroll();
+    animation-range: 35% 65%;
+  }
+}
+
+.step_marker {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0;
+}
+
+.step_number {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: var(--accent-color-one);
+  margin-left: 1rem;
+}
+
+.step_line {
+  display: block;
+  height: 3px;
+  background-color: var(--primary-color);
+  margin-right: 2rem;
+}
+
+.step_frame img {
+  max-width: 93%;
+  height: auto;
+  display: block;
+  border: 10px var(--secundary-color) solid;
+  margin: auto;
+}
+
+.step_title {
+  margin: 0;
+  font-weight: 500;
+  margin-left: 1rem;
+}
+/*------KOMPETENCER------*/
+.skills_section {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.25rem;
+  background-color: var(--secundary-color);
+  color: var(--primary-color);
+  font-family: "Caviar Dreams", sans-serif;
+  h2 {
+    font-size: 2.5rem;
+  }
+  h3 {
+    text-transform: uppercase;
+  }
+}
+.skills_group {
+  display: grid;
+  gap: 0.75rem;
+  @media (min-width: 768px) {
+    animation: slideInFromLeft ease-in-out;
+    animation-timeline: scroll();
+    animation-range: 40% 85%;
+  }
+}
+.skills_list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.skill_row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--primary-color);
+}
+.skill_name {
+  display: none;
+  margin: 0;
+  @media (min-width: 768px) {
+    display: grid;
+    font-size: 1.2rem;
+  }
+}
+.skill_icon {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+.skill_rating {
+  justify-self: end;
+  display: grid;
+  grid-auto-columns: max-content;
+  grid-auto-flow: column;
+  gap: 0.5rem;
+  @media (min-width: 768px) {
+    gap: 2rem;
+  }
+}
+.level_dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary-color);
+  background-color: transparent;
+  @media (min-width: 768px) {
+    width: 22px;
+    height: 22px;
+  }
+}
+.level_dot.is_filled {
+  background-color: var(--primary-color);
+}
+
+/*---------------------
+TEMAOPGAVER CSS
+---------------------*/
+.tema_section {
+  background-color: var(--primary-color);
+  color: var(--secundary-color);
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 740px) 1fr;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-items: center;
+  gap: 1.25rem 0;
+}
+.tema_image {
+  grid-column: 2;
+  grid-row: 1;
+  width: 94%;
+  max-width: 650px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.28));
+}
+.tema_title {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 1.4rem);
+  margin-top: 0.25rem;
+}
+
+.tema_text {
+  font-family: "Caviar Dreams", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  color: white;
+}
+
+.tema_number {
+  font-family: "Against", sans-serif;
+  font-size: 3rem;
+  line-height: 0.9;
+  color: var(--secundary-color);
+}
+
+.project_title {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  font-family: "Against", sans-serif;
+  font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+  line-height: 1.05;
+  text-align: center;
+  color: white;
+}
+/*------FOOTER------*/
 
 .footer-mobile {
   justify-items: center;
@@ -494,7 +931,7 @@ OPGAVEOVERSIGT CSS
   gap: 1rem;
   padding-bottom: 1.5rem;
   background-color: var(--accent-color-one);
-  height: 35vh;
+  height: 50vh;
   font-family: "Caviar Dreams", sans-serif;
   color: var(--primary-color);
   font-size: 1rem;
