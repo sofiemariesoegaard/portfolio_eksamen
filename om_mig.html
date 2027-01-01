@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="da">
 
 <head>
@@ -5,12 +6,261 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Forside</title>
+    <title>Om mig</title>
 </head>
 
 <body>
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="./imgs/logo/logo_white.webp" alt="Sofie Marie portfolio logo">
+        </a>
 
+        <button class="menu-open" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            ⋯
+        </button>
+
+        <nav class="desktop-nav" aria-label="Hovedmenu">
+            <ul class="desktop-nav-list">
+                <li><a href="index.html">Hjem</a></li>
+                <li class="has-dropdown">
+                    <a href="opgave_oversigt.html">Opgaver ▼</a>
+                    <ul class="dropdown-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li><a href="om_mig.html">Om mig</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside id="mobile-menu" class="mobile-menu" aria-label="Mobilmenu" hidden>
+        <div class="menu-top">
+            <span class="menu-heading">Menu</span>
+            <button class="menu-close" type="button" aria-label="Luk menu">✕</button>
+        </div>
+
+        <nav class="menu-nav">
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="index.html">Hjem</a>
+                </li>
+                <li class="menu-group">
+                    <div class="menu-item">
+                        <span class="menu-icon" aria-hidden="true">✦</span>
+                        <a href="opgave_oversigt.html">Opgaver</a>
+                    </div>
+                    <ul class="submenu-list">
+                        <li><a href="tema_02.html">Tema 02</a></li>
+                        <li><a href="tema_03.html">Tema 03</a></li>
+                        <li><a href="tema_04.html">Tema 04</a></li>
+                        <li><a href="tema_05.html">Tema 05</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item">
+                    <span class="menu-icon" aria-hidden="true">✦</span>
+                    <a href="om_mig.html">Om mig</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="progress"></div>
+        <section class="hero_about_me">
+            <div class="title_about_me">
+                <h1>Om mig</h1>
+                <p class="subtitle_about_me">Sofie Marie Søgaard</p>
+            </div>
+            <div class="image">
+                <img src="./imgs/sofie_marie.webp" alt="Billede af Sofie Marie Søgaard">
+            </div>
+        </section>
+
+        <section class="divider_orange"></section>
+
+        <section class="intro_about_me">
+            <div class="grid_about_me">
+                <img src="./imgs/pink_icons/coding_girl_thinking.webp" alt="">
+                <p>Hej, mit navn er Sofie Marie, og jeg studerer multimediedesign på 1. semester. Jeg synes, det er
+                    allermest spændende at kode og skabe det visuelle udtryk ved hjælp af HTML og CSS. Her på siden kan
+                    du
+                    få et indblik i min arbejdsproces og de værktøjer, jeg arbejder med.</p>
+            </div>
+        </section>
+
+        <section class="divider_orange"></section>
+
+        <section class="work_process">
+            <h2>Min arbejdsproces</h2>
+            <p>Fra den første ide til de sidste detaljer.</p>
+
+            <div class="process_grid">
+                <ol class="process_list">
+                    <li class="process_step" id="step_1">
+                        <div class="step_marker">
+                            <span class="step_number">01</span>
+                            <span class="step_line" aria-hidden="true"></span>
+                        </div>
+                        <div class="step_frame">
+                            <img src="./imgs/proces_images/crazy_8s.webp" alt="Skitser og wireframes på papir">
+                        </div>
+                        <h3 class="step_title">Research og idégenerering</h3>
+                    </li>
+
+                    <li class="process_step" id="step_2">
+                        <div class="step_marker">
+                            <span class="step_number">02</span>
+                            <span class="step_line" aria-hidden="true"></span>
+                        </div>
+                        <div class="step_frame">
+                            <img src="./imgs/proces_images/lofi_wireframes.webp" alt="Wireframe-skitse med layout">
+                        </div>
+                        <h3 class="step_title">Wireframes</h3>
+                    </li>
+
+                    <li class="process_step" id="step_3">
+                        <div class="step_marker">
+                            <span class="step_number">03</span>
+                            <span class="step_line" aria-hidden="true"></span>
+                        </div>
+                        <div class="step_frame">
+                            <img src="./imgs/proces_images/coding_image.webp" alt="Næste trin i arbejdsprocessen">
+                        </div>
+                        <h3 class="step_title">Design og udvikling</h3>
+                    </li>
+
+                    <li class="process_step" id="step_4">
+                        <div class="step_marker">
+                            <span class="step_number">04</span>
+                            <span class="step_line" aria-hidden="true"></span>
+                        </div>
+                        <div class="step_frame">
+                            <img src="./imgs/proces_images/testing.webp" alt="Næste trin i arbejdsprocessen">
+                        </div>
+                        <h3 class="step_title">Test af sitet</h3>
+                    </li>
+
+                    <li class="process_step" id="step_5">
+                        <div class="step_marker">
+                            <span class="step_number">05</span>
+                            <span class="step_line" aria-hidden="true"></span>
+                        </div>
+                        <div class="step_frame">
+                            <img src="./imgs/proces_images/finish.webp" alt="Næste trin i arbejdsprocessen">
+                        </div>
+                        <h3 class="step_title">Finpudsning</h3>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="divider_orange"></section>
+
+        <section class="skills_section">
+            <h2>Mine kompetencer</h2>
+            <div class="skills_group">
+                <h3>Designværktøjer</h3>
+                <div>
+                    <ul class="skills_list">
+                        <div>
+                            <li class="skill_row">
+                                <img src="./imgs/app_icons/adobe_illustrator.webp" alt="Adobe Illustrator Logo"
+                                    class="skill_icon">
+                                <span class="skill_name">Adobe Illustrator</span>
+                                <div class="skill_rating" aria-label="2 ud af 5">
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot"></span>
+                                    <span class="level_dot"></span>
+                                    <span class="level_dot"></span>
+                                </div>
+                            </li>
+                        </div>
+                        <div>
+                            <li class="skill_row">
+                                <img src="./imgs/app_icons/adobe_photoshop.webp" alt="Adobe Photoshop Logo"
+                                    class="skill_icon">
+                                <span class="skill_name">Adobe Photoshop</span>
+                                <div class="skill_rating" aria-label="2 ud af 5">
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot"></span>
+                                    <span class="level_dot"></span>
+                                    <span class="level_dot"></span>
+                                </div>
+                            </li>
+                        </div>
+                        <div>
+                            <li class="skill_row">
+                                <img src="./imgs/app_icons/figma.webp" alt="Figma Logo" class="skill_icon">
+                                <span class="skill_name">Figma</span>
+                                <div class="skill_rating" aria-label="3 ud af 5">
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot is_filled"></span>
+                                    <span class="level_dot"></span>
+                                    <span class="level_dot"></span>
+                                </div>
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+
+                <div class="skills_group">
+                    <h3>Kodesprog</h3>
+                    <ul class="skills_list">
+                        <li class="skill_row">
+                            <img src="./imgs/app_icons/html.webp" alt="HTML" class="skill_icon">
+                            <span class="skill_name">HTML</span>
+                            <div class="skill_rating" aria-label="3 ud af 5">
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot"></span>
+                                <span class="level_dot"></span>
+                            </div>
+                        </li>
+                        <li class="skill_row">
+                            <img src="./imgs/app_icons/css.webp" alt="CSS" class="skill_icon">
+                            <span class="skill_name">CSS</span>
+                            <div class="skill_rating" aria-label="3 ud af 5">
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot"></span>
+                                <span class="level_dot"></span>
+                            </div>
+                        </li>
+                        <li class="skill_row">
+                            <img src="./imgs/app_icons/javascript.webp" alt="Javascript" class="skill_icon">
+                            <span class="skill_name">JavaScript</span>
+                            <div class="skill_rating" aria-label="1 ud af 5">
+                                <span class="level_dot is_filled"></span>
+                                <span class="level_dot"></span>
+                                <span class="level_dot"></span>
+                                <span class="level_dot"></span>
+                                <span class="level_dot"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="divider_orange"></section>
+    </main>
+
+    <footer class="footer-mobile">
+        <div class="footer-pattern"></div>
+        <a href="mailto:soso1002@stud.ek.dk" class="footer-mail">soso1002@stud.ek.dk</a>
+        <p class="footer-credit">Lavet af<br>Sofie Marie Søgaard</p>
+    </footer>
+
+    <script src="menu.js"></script>
 </body>
-<script src="menu.js"></script>
 
 </html>
